@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess the Number - Hot & Cold!</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      color: #d63384;
+    }
+
+    #game {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0px 5px 20px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 320px;
+    }
+
+    input[type="number"] {
+      width: 70px;
+      padding: 5px;
+      font-size: 16px;
+      margin-right: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 5px 12px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      border: none;
+      background-color: #d63384;
+      color: white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #a71d63;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+      min-height: 24px;
+    }
+
+    #score {
+      margin-top: 10px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>Guess the Number!</h1>
+  <div id="game">
+    <p>Guess a number between <strong>1</strong> and <strong>100</strong></p>
+    <input type="number" id="guess" min="1" max="100">
+    <button onclick="checkGuess()">Guess</button>
+    <div id="message"></div>
+    <div id="score">Attempts: 0</div>
+    <button onclick="resetGame()" style="margin-top: 10px; background-color: #ff6f61;">Reset Game</button>
+  </div>
+
+  <script>
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+    let attempts = 0;
+
+    function checkGuess() {
+      const guessInput = document.getElementById('guess');
+      const guess = Number(guessInput.value);
+      const message = document.getElementById('message');
+      const score = document.getElementById('score');
+
+      attempts++;
+      score.textContent = `Attempts: ${attempts}`;
+
+      if (!guess || guess < 1 || guess > 100) {
+        message.textContent = "🚫 Enter a valid number between 1 and 100!";
+        message.style.color = "red";
+        return;
+      }
+
+      const diff = Math.abs(randomNumber - guess);
+
+      if (guess === randomNumber) {
+        message.textContent = `🎉 Amazing! You guessed it in ${attempts} attempts.`;
+        message.style.color = "green";
+      } else if (diff <= 5) {
+        message.textContent = "🔥 Very hot! You are extremely close!";
+        message.style.color = "#ff0000";
+      } else if (diff <= 10) {
+        message.textContent = "🔥 Hot! You are close!";
+        message.style.color = "#ff4500";
+      } else if (diff <= 20) {
+        message.textContent = "🌡️ Warm. Getting there!";
+        message.style.color = "#ff8c00";
+      } else {
+        message.textContent = "❄️ Cold. Far away!";
+        message.style.color = "#1e90ff";
+      }
+
+      guessInput.value = '';
+      guessInput.focus();
+    }
+
+    function resetGame() {
+      randomNumber = Math.floor(Math.random() * 100) + 1;
+      attempts = 0;
+      document.getElementById('message').textContent = '';
+      document.getElementById('score').textContent = 'Attempts: 0';
+      document.getElementById('guess').value = '';
+      document.getElementById('guess').focus();
+    }
+  </script>
+</body>
+</html>
